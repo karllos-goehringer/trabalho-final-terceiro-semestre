@@ -33,7 +33,7 @@ export default function ResultadoPesquisa({item}: GaleryPropsPesquisa) {
     }, [item]);
 
     return (
-        <Link to={`/pagina-${item instanceof Campeao ? 'campeao' : item instanceof Item ? item instanceof Runa? 'runa' : 'feiticos': 'feiticos' }/${item.id}`} className={estilo.linkResultado}>
+        <Link to={`/pagina-${item instanceof Campeao ? 'campeao' : item instanceof Item ? 'item': item instanceof Runa? 'runa' : item instanceof Feitico ? 'feiticos': 'default' }/${item.id}`} className={estilo.linkResultado}>
            <div className={estilo.boxResultado}>
                 <img src={urlImagem} alt={item.nome} className={estilo.imagemResultado} />
                 <a className={estilo.nomeResultado}>{item.nome}</a>

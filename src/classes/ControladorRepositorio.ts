@@ -208,8 +208,8 @@ export default class ControladorRepositorio {
 
   }
   static async inicializarRepositorios() {
-    return ControladorRepositorio.criarRepositorioItens()
-      .then(() => ControladorRepositorio.CriarRepositorioCampeoes()
+    return ControladorRepositorio.CriarRepositorioCampeoes()
+      .then(() => ControladorRepositorio.criarRepositorioItens()
         .then(() => ControladorRepositorio.CriarRepositorioRunas()
         .then(() => ControladorRepositorio.CriarFeiticos()
         )));
