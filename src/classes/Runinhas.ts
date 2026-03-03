@@ -1,4 +1,5 @@
-export default class Runinha {
+import IPesquisavel from "./IPesquisavel";
+export default class Runinha implements IPesquisavel {
     private _id: number;
     private _key: string;
     private _icon: string;
@@ -58,5 +59,14 @@ export default class Runinha {
         \nNome: ${this._nome},
         \nDescrição Curta: ${this._descCurta},
         \nDescrição Longa: ${this._descLonga}`;
+    }
+    pesquisaPorNome(nome: string): boolean {
+        return this._nome.toLowerCase().includes(nome.toLowerCase());
+    }
+    pesquisaPorId(id: number):boolean{
+        if(this._id === id){
+            return true;
+        }
+        return false;
     }
 }

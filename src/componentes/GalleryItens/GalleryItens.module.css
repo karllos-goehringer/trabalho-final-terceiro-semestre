@@ -1,7 +1,7 @@
 
 .imagem:hover{
     cursor:pointer;
-    border: 0.2rem solid #39495c;
+    border: 0.1rem solid #39495c;
 }
 .boxListaIcones {
     display: flex;
@@ -9,8 +9,12 @@
     width: 100vh;
     flex-direction: row;
     flex-wrap: wrap;
-    padding: 1rem;
+    overflow-x: clip;
 }
 .boxListaIcones a {
     max-width: 50px;
+}
+.boxListaIcones a img {
+    width: 100%;
+    height: auto;
 }

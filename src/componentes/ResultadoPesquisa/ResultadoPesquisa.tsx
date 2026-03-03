@@ -6,8 +6,9 @@ import Runa from '../../classes/Runa';
 import estilo from './ResultadoPesquisa.module.css'
 import { Link } from 'react-router-dom';
 import Feitico from '../../classes/Feitico';
+import Runinha from '../../classes/Runinhas';
 interface GaleryPropsPesquisa {
-    item: Campeao | Item | Runa | Feitico;
+    item: Campeao | Item | Runa | Feitico | Runinha;
 }
 export default function ResultadoPesquisa({item}: GaleryPropsPesquisa) {
    const [urlImagem, setUrlImagem] = useState<string>("");
@@ -25,6 +26,9 @@ export default function ResultadoPesquisa({item}: GaleryPropsPesquisa) {
                     requisicao = `https://ddragon.leagueoflegends.com/cdn/${patch}/img/spell/${item.imagem.full}`;
             } else if ('caminho' in item) {
                 requisicao = `https://ddragon.leagueoflegends.com/cdn/img/${item.imagem}`;
+            }
+            else if (item instanceof Runinha){
+                requisicao = `https://ddragon.leagueoflegends.com/cdn/${patch}/img/perk/${item.icon}`;
             }
             if (requisicao) setUrlImagem(requisicao);
         };

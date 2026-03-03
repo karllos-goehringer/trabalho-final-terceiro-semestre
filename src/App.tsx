@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import logo from './logo.svg';
 import './App.css';
 import PaginaTabelaItens from './paginas/lista-de-itens/lista-de-itens';
@@ -15,12 +15,19 @@ import ListaRunas from './paginas/runas/lista-runas';
 import PaginaFeiticos from './paginas/feiticos/pagina-feiticos';
 import RepositorioInstanciados from './classes/RepositorioIntanciados';
 import PaginaFeitico from './paginas/feitico/Pagina-feitico'
+import Loading from './componentes/Loading/Loading'
 function App() {
+  const [carregando, setCarregando] = useState(true);
   useEffect(() => {
       ControladorRepositorio.inicializarRepositorios().then(() =>
-      console.log(RepositorioInstanciados.getFeiticos()));
+      console.log(RepositorioInstanciados.getFeiticos())).then(() => setCarregando(false));
+      
     }, []);
-  return (
+  if (carregando) {
+    return <Loading />;
+  }
+
+  return(
     <BrowserRouter>
       <Routes>
         <Route path='pagina-item/:id' element={<PaginaItem/>}/>
@@ -33,7 +40,6 @@ function App() {
         <Route path="/pagina-runa" element={<ListaRunas/>}/>
         <Route path="/pagina-feiticos" element={<PaginaFeiticos/>}/>
         <Route path="/pagina-feiticos/:id" element={<PaginaFeitico/>}/>
-
         <Route path="*" element={<DefaultPage />} />
       </Routes>
     </BrowserRouter>

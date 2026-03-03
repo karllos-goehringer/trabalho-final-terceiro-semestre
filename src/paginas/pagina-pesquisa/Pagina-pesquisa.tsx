@@ -41,9 +41,9 @@ export default function PaginaPesquisa() {
         runas.forEach((runa) => {
             if (runa.pesquisaPorNome(parametro)) {
                 vetResultados.push(<ResultadoPesquisa item={runa} />);
-                console.log(runa);
             }
         });
+        
         if (vetResultados.length === 0 ) {
             return <a>Nenhum resultado encontrado para "{parametro}".</a>;
         }
@@ -73,10 +73,10 @@ export default function PaginaPesquisa() {
                         </form>
                     </div>
                 </div>
-                <div className={estilo.boxResultados}>
-                    <a className={estilo.texto}> Resultados:</a>
-                        {conteudoEncontrado}
-                        </div>
+                    <div className={estilo.boxResultados}>
+                        <a className={estilo.texto}> Resultados:</a>
+                            {conteudoEncontrado}
+                    </div>
             </div>
         </div>
                
